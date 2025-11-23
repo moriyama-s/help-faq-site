@@ -1,0 +1,476 @@
+/* ===============================
+   カラーマスター（ここだけ変えれば全体の色が変わる）
+   =============================== */
+:root {
+  --color-bg: #f3f4f6;
+  --color-surface: #ffffff;
+  --color-primary: #2563eb;
+  --color-primary-soft: #dbeafe;
+  --color-primary-strong: #1d4ed8;
+  --color-text-main: #111827;
+  --color-text-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --color-border-strong: #cbd5f5;
+  --color-chip-bg: #e5e7eb;
+  --color-chip-bg-active: #2563eb;
+  --color-chip-text-active: #ffffff;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.08);
+  --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.12);
+}
+
+/* ===============================
+   全体レイアウト
+   =============================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text-main);
+  line-height: 1.6;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-strong));
+  color: #fff;
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.header-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.app-name {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.page-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.page-title-badge {
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+main {
+  flex: 1;
+  padding: 16px;
+}
+
+.main-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+/* PCサイズになったら左右に分割 */
+@media (min-width: 880px) {
+  .main-inner {
+    grid-template-columns: 280px minmax(0, 1fr);
+    align-items: flex-start;
+  }
+}
+
+/* ===============================
+   左カラム：検索＆カテゴリ
+   =============================== */
+
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: sticky;
+  top: 72px; /* ヘッダー分 */
+}
+
+.card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 12px 14px;
+}
+
+.card-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card-title span {
+  font-size: 1rem;
+}
+
+/* 検索ボックス */
+.search-wrapper {
+  position: relative;
+}
+
+.search-input {
+  width: 100%;
+  padding: 9px 32px 9px 32px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  background-color: #f9fafb;
+}
+
+.search-input:focus {
+  border-color: var(--color-primary);
+  background-color: #fff;
+  box-shadow: 0 0 0 1px var(--color-primary-soft);
+}
+
+.search-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.search-clear {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: none;
+  padding: 4px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  color: var(--color-text-muted);
+}
+
+.search-helper {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-top: 4px;
+}
+
+/* カテゴリチップ */
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.chip {
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background-color: var(--color-chip-bg);
+  color: var(--color-text-main);
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease,
+              border-color 0.15s ease, transform 0.05s ease;
+}
+
+.chip:hover {
+  transform: translateY(-1px);
+}
+
+.chip.is-active {
+  background-color: var(--color-chip-bg-active);
+  color: var(--color-chip-text-active);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* モバイル専用：絞り込み開閉ボタン */
+.filter-toggle {
+  display: none;
+  border-radius: 999px;
+  border: none;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  background-color: var(--color-primary-strong);
+  color: #fff;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+}
+
+/* max-width 879px（モバイル）はフィルタを折りたたみ可能に */
+@media (max-width: 879px) {
+  .filter-toggle {
+    display: flex;
+  }
+
+  .side-panel {
+    position: static;
+  }
+
+  .side-panel.is-collapsed {
+    display: none;
+  }
+}
+
+/* PCでは常に表示、トグルボタンは非表示 */
+@media (min-width: 880px) {
+  .filter-toggle {
+    display: none;
+  }
+
+  .side-panel {
+    display: flex !important;
+  }
+}
+
+/* ===============================
+   右カラム：FAQ一覧
+   =============================== */
+
+.faq-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.faq-count {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.faq-item {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.05s ease;
+}
+
+.faq-item.is-highlighted {
+  border-color: var(--color-border-strong);
+  box-shadow: 0 0 0 2px var(--color-primary-soft);
+}
+
+.faq-question {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border: none;
+  background: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.faq-question-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+}
+
+.faq-question-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-primary-strong);
+}
+
+.faq-question-text {
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.faq-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+}
+
+.faq-category-pill {
+  padding: 2px 6px;
+  border-radius: 999px;
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-strong);
+  font-weight: 500;
+}
+
+.faq-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  background-color: #f9fafb;
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.faq-item.is-open .faq-icon {
+  transform: rotate(90deg);
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-strong);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  padding: 0 12px;
+  border-top: 1px solid transparent;
+  background-color: #f9fafb;
+  transition: max-height 0.18s ease, padding-top 0.18s ease,
+              padding-bottom 0.18s ease, border-top-color 0.18s ease;
+}
+
+.faq-item.is-open .faq-answer {
+  border-top-color: var(--color-border);
+  padding-top: 8px;
+  padding-bottom: 10px;
+}
+
+.faq-answer-inner {
+  font-size: 0.87rem;
+  color: var(--color-text-main);
+}
+
+.faq-answer-inner p {
+  margin: 0 0 6px 0;
+}
+
+.faq-answer-inner ul {
+  margin: 0 0 6px 1.2em;
+  padding-left: 0.5em;
+}
+
+.faq-answer-inner li {
+  margin-bottom: 2px;
+}
+
+/* 画像付きFAQ */
+.faq-image {
+  margin: 8px 0 4px 0;
+  text-align: center;
+}
+
+.faq-image img {
+  max-width: 100%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.faq-image figcaption {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-top: 4px;
+}
+
+/* 検索結果ゼロの表示 */
+.faq-empty {
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  padding: 10px 12px;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--color-border);
+}
+
+/* スマホ向けの余白調整 */
+@media (max-width: 480px) {
+  header {
+    padding-inline: 12px;
+  }
+
+  main {
+    padding: 12px;
+  }
+
+  .card {
+    padding: 10px 11px;
+  }
+
+  .faq-question {
+    padding: 9px 10px;
+  }
+}
+
+/* 小さめの「ページトップへ」ボタン（スマホ用固定） */
+.back-to-top {
+  position: fixed;
+  right: 14px;
+  bottom: 16px;
+  border-radius: 999px;
+  border: none;
+  background-color: var(--color-primary-strong);
+  color: #fff;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  transform: translateY(10px);
+  z-index: 30;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
